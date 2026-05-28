@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUGUNDHAN.S | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+    :root {
+      --bg: #060816;
+      --bg2: #0c1330;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.12);
+      --text: #f7f8ff;
+      --muted: #bac2e6;
+      --accent: #8b5cf6;
+      --accent2: #ff4d8d;
+      --accent3: #22d3ee;
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 22px 70px rgba(0,0,0,0.42);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(139,92,246,0.35), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,77,141,0.18), transparent 25%),
+        radial-gradient(circle at 70% 30%, rgba(34,211,238,0.14), transparent 24%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 30px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(10,15,30,0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0; gap: 14px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 700; letter-spacing: .7px;
+    }
+    .logo span { color: #fbbf24; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: .95rem; }
+
+    .hero { padding: 72px 0 34px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); border-radius: 999px;
+      color: var(--muted); margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .badge-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #8b5cf6); }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: .94; letter-spacing: -.05em; margin-bottom: 16px;
+    }
+    .gradient {
+      background: linear-gradient(135deg, #fff 0%, #c4b5fd 25%, #ff7ab6 60%, #22d3ee 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p {
+      color: var(--muted); line-height: 1.85; max-width: 62ch; margin-bottom: 24px; font-size: 1.02rem;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 18px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: white; font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
+
+    .hero-card {
+      padding: 24px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      box-shadow: var(--shadow);
+    }
+    .avatar {
+      height: 310px; border-radius: 24px; margin-bottom: 16px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.25), transparent 18%),
+        linear-gradient(135deg, rgba(139,92,246,0.28), rgba(255,77,141,0.18), rgba(34,211,238,0.14));
+      border: 1px solid rgba(255,255,255,0.15);
+      display: grid; place-items: center;
+    }
+    .avatar .circle {
+      width: 160px; height: 160px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.18);
+      display: grid; place-items: center; box-shadow: inset 0 0 50px rgba(0,0,0,.2);
+      font-size: 4.4rem;
+    }
+    .avatar small {
+      position: absolute; bottom: 16px; left: 16px;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.12); color: #eef2ff;
+    }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(2, 2fr); gap: 10px;
+    }
+    .stat {
+      padding: 14px; border-radius: 16px; text-align: center;
+      background: rgba(8,12,24,0.35); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat strong { display:block; font-size: 1.1rem; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: .84rem; }
+
+    section { padding: 22px 0 8px; }
+    .section-title { margin-bottom: 16px; }
+    .section-title h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem);
+      letter-spacing: -.04em; margin-bottom: 8px;
+    }
+    .section-title p { color: var(--muted); line-height: 1.7; max-width: 70ch; }
+
+    .glass-card {
+      border: 1px solid var(--border); background: var(--card); border-radius: var(--radius);
+      box-shadow: var(--shadow); backdrop-filter: blur(16px);
+    }
+    .grid-3, .grid-2 { display: grid; gap: 18px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card { padding: 22px; }
+    .card h3 { margin-bottom: 10px; font-size: 1.08rem; }
+    .card p { color: var(--muted); line-height: 1.72; font-size: .96rem; }
+
+    .skill-list, .contact-list { display: grid; gap: 10px; margin-top: 14px; }
+    .item {
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      color: #eef2ff;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .tag {
+      padding: 8px 11px; border-radius: 999px; font-size: .81rem;
+      background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(255,77,141,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { overflow: hidden; }
+    .project-top {
+      height: 180px; padding: 18px; display: flex; align-items: flex-end; position: relative;
+      background: linear-gradient(135deg, rgba(139,92,246,0.24), rgba(255,77,141,0.16), rgba(34,211,238,0.12));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .project-logo {
+      width: 68px; height: 68px; border-radius: 20px;
+      display: grid; place-items: center; font-size: 1.8rem;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .project-body { padding: 20px; }
+    .project-body p { color: var(--muted); line-height: 1.7; }
+
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item { padding: 18px 20px; display: grid; grid-template-columns: 120px 1fr; gap: 18px; }
+    .year { color: #fbbf24; font-weight: 700; }
+
+    .footer { padding: 28px 0 40px; text-align: center; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-2, .project-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+      .nav-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo">PORTFOLIO <span></span></div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#training">Training</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot"></span> Frontend & UI/UX Developer</div>
+          <h1 class="gradient">MUGUNDHAN S</h1>
+          <p>
+            Motivated and detail-oriented Frontend and UI/UX Developer with hands-on experience in building responsive and user-friendly web interfaces.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="avatar">
+            <div class="circle"></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>Career Objective</h2>
+          <p>Skilled in creating interactive and visually appealing user experiences. Focused on clean UI design, usability, and performance optimization.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-title">
+          <h2>Skills Summary</h2>
+          <p>Tools and technologies used in my projects and design work.</p>
+        </div>
+        <div class="grid-3">
+          <div class="glass-card card">
+            <h3>UI & UX</h3>
+            <div class="tag-row"><span class="tag">UI/UX</span><span class="tag">Figma</span><span class="tag">Canva</span></div>
+            <p>Designing clear, simple, and attractive interfaces.</p>
+          </div>
+          <div class="glass-card card">
+            <h3>Frontend</h3>
+            <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <p>Building responsive and interactive web pages.</p>
+          </div>
+          <div class="glass-card card">
+            <h3>Design Tools</h3>
+            <div class="tag-row"><span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">VS Code</span></div>
+            <p>Creating polished layouts and visual assets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p>Selected work from my resume.</p>
+        </div>
+        <div class="project-grid">
+          <article class="glass-card project-card">
+            <div class="project-top"><div class="project-logo">💬</div></div>
+            <div class="project-body">
+              <h3>College InfoBot</h3>
+              <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span></div>
+              <p>Predefined chatbot for college information and quick automated responses.</p>
+            </div>
+          </article>
+          <article class="glass-card project-card">
+            <div class="project-top"><div class="project-logo">🤖</div></div>
+            <div class="project-body">
+              <h3>NAYARA AI BOT</h3>
+              <div class="tag-row"><span class="tag">React</span><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
+              <p>AI bot with real-time conversation, secure login, logout, and API integration.</p>
+            </div>
+          </article>
+          <article class="glass-card project-card">
+            <div class="project-top"><div class="project-logo">🛒</div></div>
+            <div class="project-body">
+              <h3>E-Commerce Application</h3>
+              <div class="tag-row"><span class="tag">Figma</span><span class="tag">UI Design</span><span class="tag">Responsive</span></div>
+              <p>Responsive e-commerce interface with product listing, cart, and dynamic UI components.</p>
+            </div>
+          </article>
+          <article class="glass-card project-card">
+            <div class="project-top"><div class="project-logo">💳</div></div>
+            <div class="project-body">
+              <h3>Personal Finance Calculator</h3>
+              <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+              <p>Income, expense, transaction history, and dashboard balance view.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="training">
+      <div class="container">
+        <div class="section-title">
+          <h2>Training & Certification</h2>
+          <p>My learning background and practical training.</p>
+        </div>
+        <div class="timeline">
+          <div class="glass-card timeline-item">
+            <div class="year">JAVA</div>
+            <div>
+              <h3>Full Stack Development - Besant Technologies</h3>
+              <p>Core Java, OOP, JDBC, Servlets, Spring, Spring Boot, HTML, CSS, JavaScript, and MySQL.</p>
+            </div>
+          </div>
+          <div class="glass-card timeline-item">
+            <div class="year">PYTHON</div>
+            <div>
+              <h3>Python and C Basic - TNDS Institute</h3>
+              <p>Variables, loops, functions, conditionals, pattern printing, calculators, and problem solving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>Ready for internships, UI projects, and frontend roles.</p>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card card">
+            <h3>Get in touch</h3>
+            <div class="contact-list">
+              <div class="item">Mobile: <a href="tel:8754649824">8754649824</a></div>
+              <div class="item">WhatsApp: <a href="https://wa.me/918754649824" target="_blank">Chat on WhatsApp</a></div>
+              <div class="item">Email: <a href="mailto:sivamugu5@gmail.com">sivamugu5@gmail.com</a></div>
+              <div class="item">linkedIn: 
+                <a href="https://www.linkedin.com/in/mugundhan-s-9b0a3224b/" target="_blank" class="tag">Mugundhan S</a>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 MUGUNDHAN S</div>
+  </footer>
+</body>
+</html>
